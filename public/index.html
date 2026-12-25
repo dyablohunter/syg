@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SYG: chat with AI, keep private words private</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="wrap"><h1>SYG</h1>
+<div role="tablist" aria-label="Mode"><button role="tab" id="tab-chat" aria-controls="chat" aria-selected="true">Chat</button><button role="tab" id="tab-bench" aria-controls="bench" aria-selected="false" tabindex="-1">Benchmarks</button></div>
+<button id="gear" type="button" aria-expanded="false" aria-controls="settings">Settings</button></div></header>
+<main class="wrap">
+<section id="settings" class="card" hidden>
+<label class="check"><input type="checkbox" id="brief" checked><span>Short answers<br><span class="small dim">The AI gets straight to the point.</span></span></label>
+<label class="check"><input type="checkbox" id="tidy"><span>Re-pack the chat every 4 questions<br><span class="small dim">Rewrites the earlier chat with all the symbols learned so far. The AI then uses symbols a little more often, but DeepSeek charges extra for it.</span></span></label>
+<label>Which AI<select id="model"><option value="deepseek-flash">DeepSeek Flash (cheaper)</option><option value="deepseek-v4-pro">DeepSeek Pro (costs more)</option></select><span class="small dim">Costs on this page use quiet-hour prices. DeepSeek charges double at busy hours.</span></label>
+</section>
+
+<section id="chat" role="tabpanel" aria-labelledby="tab-chat">
+<div id="totals" class="card totals" hidden></div>
+<details id="shield" class="card" open><summary id="shieldTitle">🔒 My private words</summary><label for="terms" class="small dim">Names of people, companies or places that must never leave this computer. Put commas between them.</label><input id="terms" placeholder="For example: Maria Ionescu, Green Street" autocomplete="off" spellcheck="false"><p class="dim small">SYG also looks for emails, phone numbers, links, card numbers, passwords and ID numbers, and hides those it finds. It can miss some, so look at the check above the message box before you press Send. Your list is saved only in this browser. Empty the box to delete it.</p></details>
+<details id="names" class="card" hidden><summary id="namesTitle"></summary><p class="dim small">The AI sees the symbol. You see the name.</p><div class="scroll" id="namesTable"></div></details>
+<div id="start" class="card start"><h2>Ask the AI, keep your secrets</h2><p>Before a message leaves your computer, SYG swaps private words for symbols. The AI answers with the symbols, and this page turns them back into your words.</p><p class="dim small">Pick an example to see what would be hidden, then press Send.</p><div class="picks" id="picks"></div></div>
+<div id="log" aria-live="polite"></div>
+<form id="form"><div id="check" aria-live="polite" hidden></div><textarea id="input" rows="1" aria-label="Your message" placeholder="Type your message here"></textarea><button class="go" id="send">Send</button></form>
+</section>
+
+<section id="bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+<div class="card"><h2>How much private data does SYG catch?</h2><div class="scroll" id="caught"></div><p class="dim small" id="caughtNote"></p></div>
+<div class="card"><h2>Does it cost more?</h2><div class="scroll" id="found"></div><p class="dim small" id="foundNote"></p></div>
+<div class="card"><h2>Try it yourself</h2><p>Type a question. We ask the AI once normally and once with SYG, and compare.</p>
+<form id="own"><textarea id="prompt" aria-label="Question to test" placeholder="Type any question or task here"></textarea><div class="picks" id="tries"></div><button class="go" id="compare">Compare</button></form>
+<p class="or">SYG helps more in a long chat. <button class="link" id="run" type="button">Test a ready-made chat of 10 questions</button></p>
+<div id="duel" aria-live="polite"></div><div id="past" hidden><h3>Your tests so far</h3><div class="scroll" id="pastTable"></div></div></div>
+</section></main><script type="module" src="/app.js"></script></body></html>

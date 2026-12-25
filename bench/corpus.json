@@ -1,0 +1,158 @@
+[
+  {
+    "type": "prose",
+    "prompt": "Explain why the sky is blue, in about 150 words.",
+    "text": "The sky is blue because of a phenomenon called Rayleigh scattering. Sunlight looks white, but it's actually a mix of all colors. As sunlight enters Earth's atmosphere, it collides with gas molecules. These molecules scatter shorter wavelengths of light—like blue and violet—much more strongly than longer wavelengths like red and orange. This scattering sends blue light in all directions across the sky, so wherever you look, you see scattered blue light. Violet light is scattered even more, but our eyes are less sensitive to violet, and the sun emits less violet light, so blue dominates. At sunrise and sunset, sunlight travels through more atmosphere, scattering away most blue light and leaving reds and oranges to reach your eyes. That's why the sky appears blue during the day but turns warm colors near the horizon at dusk and dawn.",
+    "usage": {
+      "hit": 0,
+      "miss": 17,
+      "out": 165,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 165
+  },
+  {
+    "type": "prose",
+    "prompt": "What are the pros and cons of remote work? About 180 words.",
+    "text": "Remote work offers clear advantages. It eliminates commuting time and costs, giving employees more flexibility and often better work-life balance. Companies benefit from lower office overheads and access to a wider talent pool, while staff can work from anywhere. Productivity often holds steady or improves when distractions are managed.\n\nHowever, drawbacks exist. Remote workers can feel isolated, weakening team cohesion and informal collaboration. Communication becomes more deliberate but also more prone to misunderstanding, and onboarding new employees is harder without in-person mentorship. Blurred boundaries between home and work can lead to overwork, and some people lack a suitable workspace. Companies also face challenges maintaining culture and supervising performance fairly.\n\nOverall, remote work suits independent, well-organized roles and people who thrive with autonomy, but it requires intentional effort—regular check-ins, clear expectations, and social connection—to offset isolation and communication gaps. Hybrid arrangements often balance these trade-offs effectively.",
+    "usage": {
+      "hit": 0,
+      "miss": 19,
+      "out": 180,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 180
+  },
+  {
+    "type": "prose",
+    "prompt": "How does a bill become law in a parliamentary democracy? About 150 words.",
+    "text": "In a parliamentary democracy, a bill typically begins as a government or private member's proposal. It undergoes first reading (formal introduction), second reading (debate on general principles), and committee stage (detailed scrutiny and amendment). After report stage, where amendments are reviewed, it proceeds to third reading and a vote. The bill then passes to the second chamber, which repeats a similar process and may propose amendments; disagreements are resolved through negotiation or parliamentary procedures. Once both chambers agree, the bill receives royal assent (or equivalent formal approval) and becomes law. Throughout, the governing party usually controls the legislative agenda, and confidence conventions mean government bills rarely fail if the executive maintains majority support.",
+    "usage": {
+      "hit": 0,
+      "miss": 20,
+      "out": 136,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 136
+  },
+  {
+    "type": "prose",
+    "prompt": "Explain how vaccines work to a curious teenager, about 150 words.",
+    "text": "Your immune system is like a security team that learns to recognize intruders. A vaccine is a training drill—it shows your body a harmless version or piece of a germ (like a weakened virus or just a protein from its surface) so your defenses can practice without you getting sick.\n\nYour immune system responds by making antibodies—special proteins that lock onto that germ—and creating memory cells that \"remember\" it. If you ever meet the real germ later, those memory cells spring into action fast, attacking before the germ can make you ill. That's why vaccinated people often get mild or no symptoms.\n\nVaccines don't give you the disease, and they don't change your DNA. They just give your immune system a head start. When enough people are vaccinated, germs can't spread easily, which protects people who can't be vaccinated—like babies or those with weak immune systems.",
+    "usage": {
+      "hit": 0,
+      "miss": 18,
+      "out": 180,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 180
+  },
+  {
+    "type": "code",
+    "prompt": "Write a JavaScript LRU cache class with get and set. Code block only.",
+    "text": "```javascript\nclass LRUCache {\n  constructor(capacity) {\n    if (capacity <= 0) throw new Error(\"Capacity must be positive\");\n    this.capacity = capacity;\n    this.map = new Map();\n  }\n\n  get(key) {\n    if (!this.map.has(key)) return -1;\n    const value = this.map.get(key);\n    this.map.delete(key);\n    this.map.set(key, value);\n    return value;\n  }\n\n  set(key, value) {\n    if (this.map.has(key)) {\n      this.map.delete(key);\n    } else if (this.map.size >= this.capacity) {\n      const oldestKey = this.map.keys().next().value;\n      this.map.delete(oldestKey);\n    }\n    this.map.set(key, value);\n  }\n}\n```",
+    "usage": {
+      "hit": 0,
+      "miss": 20,
+      "out": 164,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 164
+  },
+  {
+    "type": "code",
+    "prompt": "Write a Python function that merges overlapping intervals, with a docstring. Code block only.",
+    "text": "```python\ndef merge_intervals(intervals):\n    \"\"\"\n    Merge overlapping intervals.\n\n    Args:\n        intervals (list[tuple[int, int]]): A list of intervals represented as\n            (start, end) tuples. Intervals are assumed to be closed on both ends.\n\n    Returns:\n        list[tuple[int, int]]: A new list of merged, non-overlapping intervals\n            sorted by start time. Intervals that touch (e.g., (1, 3) and (3, 5))\n            are merged into a single interval.\n\n    Example:\n        >>> merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)])\n        [(1, 6), (8, 10), (15, 18)]\n    \"\"\"\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n\n    for start, end in sorted_intervals[1:]:\n        last_start, last_end = merged[-1]\n        if start <= last_end:\n            merged[-1] = (last_start, max(last_end, end))\n        else:\n            merged.append((start, end))\n\n    return merged\n```",
+    "usage": {
+      "hit": 0,
+      "miss": 23,
+      "out": 269,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 269
+  },
+  {
+    "type": "code",
+    "prompt": "Write an Express.js router with CRUD endpoints for a \"customer\" resource kept in memory. Code block only.",
+    "text": "```javascript\nconst express = require('express');\nconst router = express.Router();\n\nlet customers = [\n  { id: 1, name: 'Alice', email: 'alice@example.com' },\n  { id: 2, name: 'Bob', email: 'bob@example.com' }\n];\nlet nextId = 3;\n\n// GET all customers\nrouter.get('/', (req, res) => {\n  res.json(customers);\n});\n\n// GET customer by id\nrouter.get('/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const customer = customers.find(c => c.id === id);\n  if (!customer) return res.status(404).json({ error: 'Customer not found' });\n  res.json(customer);\n});\n\n// POST create customer\nrouter.post('/', (req, res) => {\n  const { name, email } = req.body;\n  if (!name || !email) {\n    return res.status(400).json({ error: 'name and email are required' });\n  }\n  const customer = { id: nextId++, name, email };\n  customers.push(customer);\n  res.status(201).json(customer);\n});\n\n// PUT update customer\nrouter.put('/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const customer = customers.find(c => c.id === id);\n  if (!customer) return res.status(404).json({ error: 'Customer not found' });\n  const { name, email } = req.body;\n  if (name !== undefined) customer.name = name;\n  if (email !== undefined) customer.email = email;\n  res.json(customer);\n});\n\n// DELETE customer\nrouter.delete('/:id', (req, res) => {\n  const id = parseInt(req.params.id, 10);\n  const index = customers.findIndex(c => c.id === id);\n  if (index === -1) return res.status(404).json({ error: 'Customer not found' });\n  const [deleted] = customers.splice(index, 1);\n  res.json(deleted);\n});\n\nmodule.exports = router;\n```",
+    "usage": {
+      "hit": 0,
+      "miss": 27,
+      "out": 456,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 456
+  },
+  {
+    "type": "code",
+    "prompt": "Write a Python class for a simple bank account with deposit, withdraw and transfer. Code block only.",
+    "text": "```python\nclass BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Deposit amount must be positive\")\n        self.balance += amount\n        return self.balance\n\n    def withdraw(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Withdraw amount must be positive\")\n        if amount > self.balance:\n            raise ValueError(\"Insufficient funds\")\n        self.balance -= amount\n        return self.balance\n\n    def transfer(self, other, amount):\n        if not isinstance(other, BankAccount):\n            raise TypeError(\"Target must be a BankAccount\")\n        if amount <= 0:\n            raise ValueError(\"Transfer amount must be positive\")\n        if amount > self.balance:\n            raise ValueError(\"Insufficient funds\")\n        self.balance -= amount\n        other.balance += amount\n        return self.balance\n```",
+    "usage": {
+      "hit": 0,
+      "miss": 24,
+      "out": 211,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 211
+  },
+  {
+    "type": "data",
+    "prompt": "Give 8 European countries as a JSON array of flat objects with country, capital, populationMillions, currency, inEU. Output only the raw JSON, 2-space indented, no code fence.",
+    "text": "[\n  {\n    \"country\": \"France\",\n    \"capital\": \"Paris\",\n    \"populationMillions\": 68.0,\n    \"currency\": \"Euro\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Germany\",\n    \"capital\": \"Berlin\",\n    \"populationMillions\": 84.4,\n    \"currency\": \"Euro\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Italy\",\n    \"capital\": \"Rome\",\n    \"populationMillions\": 58.9,\n    \"currency\": \"Euro\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Spain\",\n    \"capital\": \"Madrid\",\n    \"populationMillions\": 48.4,\n    \"currency\": \"Euro\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Poland\",\n    \"capital\": \"Warsaw\",\n    \"populationMillions\": 36.7,\n    \"currency\": \"Zloty\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Sweden\",\n    \"capital\": \"Stockholm\",\n    \"populationMillions\": 10.5,\n    \"currency\": \"Swedish Krona\",\n    \"inEU\": true\n  },\n  {\n    \"country\": \"Norway\",\n    \"capital\": \"Oslo\",\n    \"populationMillions\": 5.5,\n    \"currency\": \"Norwegian Krone\",\n    \"inEU\": false\n  },\n  {\n    \"country\": \"Switzerland\",\n    \"capital\": \"Bern\",\n    \"populationMillions\": 8.8,\n    \"currency\": \"Swiss Franc\",\n    \"inEU\": false\n  }\n]",
+    "usage": {
+      "hit": 0,
+      "miss": 46,
+      "out": 364,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 364
+  },
+  {
+    "type": "data",
+    "prompt": "Give 10 fictional product orders as a JSON array of flat objects with orderId, customerName, product, quantity, unitPrice, shipped. Output only the raw JSON, 2-space indented, no code fence.",
+    "text": "[\n  {\n    \"orderId\": \"ORD-1001\",\n    \"customerName\": \"Alice Johnson\",\n    \"product\": \"Wireless Mouse\",\n    \"quantity\": 2,\n    \"unitPrice\": 24.99,\n    \"shipped\": true\n  },\n  {\n    \"orderId\": \"ORD-1002\",\n    \"customerName\": \"Brian Chen\",\n    \"product\": \"Mechanical Keyboard\",\n    \"quantity\": 1,\n    \"unitPrice\": 89.5,\n    \"shipped\": false\n  },\n  {\n    \"orderId\": \"ORD-1003\",\n    \"customerName\": \"Carla Mendes\",\n    \"product\": \"USB-C Hub\",\n    \"quantity\": 3,\n    \"unitPrice\": 39.0,\n    \"shipped\": true\n  },\n  {\n    \"orderId\": \"ORD-1004\",\n    \"customerName\": \"David Okafor\",\n    \"product\": \"Noise-Canceling Headphones\",\n    \"quantity\": 1,\n    \"unitPrice\": 199.99,\n    \"shipped\": false\n  },\n  {\n    \"orderId\": \"ORD-1005\",\n    \"customerName\": \"Elena Petrova\",\n    \"product\": \"Laptop Stand\",\n    \"quantity\": 1,\n    \"unitPrice\": 45.75,\n    \"shipped\": true\n  },\n  {\n    \"orderId\": \"ORD-1006\",\n    \"customerName\": \"Farhan Ali\",\n    \"product\": \"External SSD 1TB\",\n    \"quantity\": 2,\n    \"unitPrice\": 119.0,\n    \"shipped\": true\n  },\n  {\n    \"orderId\": \"ORD-1007\",\n    \"customerName\": \"Grace Kim\",\n    \"product\": \"Webcam 1080p\",\n    \"quantity\": 1,\n    \"unitPrice\": 59.99,\n    \"shipped\": false\n  },\n  {\n    \"orderId\": \"ORD-1008\",\n    \"customerName\": \"Hiroshi Tanaka\",\n    \"product\": \"Bluetooth Speaker\",\n    \"quantity\": 4,\n    \"unitPrice\": 32.5,\n    \"shipped\": true\n  },\n  {\n    \"orderId\": \"ORD-1009\",\n    \"customerName\": \"Isabella Rossi\",\n    \"product\": \"Monitor 27-inch\",\n    \"quantity\": 1,\n    \"unitPrice\": 279.0,\n    \"shipped\": false\n  },\n  {\n    \"orderId\": \"ORD-1010\",\n    \"customerName\": \"Jamal Wright\",\n    \"product\": \"Ergonomic Chair\",\n    \"quantity\": 1,\n    \"unitPrice\": 349.99,\n    \"shipped\": true\n  }\n]",
+    "usage": {
+      "hit": 0,
+      "miss": 49,
+      "out": 594,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 594
+  },
+  {
+    "type": "data",
+    "prompt": "Compare 8 programming languages in a Markdown table with columns Language, Typing, First released, Main use. Output only the table.",
+    "text": "| Language | Typing | First released | Main use |\n|---|---|---|---|\n| Python | Dynamic, strong | 1991 | General-purpose, data science, web, automation |\n| Java | Static, strong | 1995 | Enterprise applications, Android, backend |\n| JavaScript | Dynamic, weak | 1995 | Web frontend, Node.js backend |\n| C | Static, weak | 1972 | Systems programming, embedded |\n| C++ | Static, strong/weak | 1985 | Systems, games, performance-critical software |\n| Rust | Static, strong | 2010 | Systems programming, memory safety |\n| Go | Static, strong | 2009 | Backend services, cloud infrastructure |\n| TypeScript | Static, strong | 2012 | Web frontend and backend (typed JavaScript) |",
+    "usage": {
+      "hit": 0,
+      "miss": 32,
+      "out": 168,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 168
+  },
+  {
+    "type": "data",
+    "prompt": "List the 8 planets in a Markdown table with columns Planet, Diameter (km), Moons, Type. Output only the table.",
+    "text": "| Planet | Diameter (km) | Moons | Type |\n|---|---|---|---|\n| Mercury | 4,879 | 0 | Terrestrial |\n| Venus | 12,104 | 0 | Terrestrial |\n| Earth | 12,756 | 1 | Terrestrial |\n| Mars | 6,792 | 2 | Terrestrial |\n| Jupiter | 142,984 | 95 | Gas giant |\n| Saturn | 120,536 | 146 | Gas giant |\n| Uranus | 51,118 | 28 | Ice giant |\n| Neptune | 49,528 | 16 | Ice giant |",
+    "usage": {
+      "hit": 0,
+      "miss": 33,
+      "out": 135,
+      "reasoning": 0
+    },
+    "reasoning": false,
+    "tokens": 129
+  }
+]

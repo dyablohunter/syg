@@ -1,0 +1,79 @@
+{
+ "texts": 1000,
+ "source": "nvidia/Nemotron-PII, test part (CC BY 4.0)",
+ "overHidden": "0.1%",
+ "table": [
+  {
+   "Kind": "Email addresses",
+   "Values": 392,
+   "Hidden automatically": "99.5%",
+   "Hidden when you list names and addresses": "99.5%"
+  },
+  {
+   "Kind": "Links",
+   "Values": 379,
+   "Hidden automatically": "99.5%",
+   "Hidden when you list names and addresses": "99.5%"
+  },
+  {
+   "Kind": "Phone and fax numbers",
+   "Values": 273,
+   "Hidden automatically": "99.6%",
+   "Hidden when you list names and addresses": "99.6%"
+  },
+  {
+   "Kind": "Card numbers",
+   "Values": 137,
+   "Hidden automatically": "99.3%",
+   "Hidden when you list names and addresses": "99.3%"
+  },
+  {
+   "Kind": "IP and MAC addresses",
+   "Values": 128,
+   "Hidden automatically": "100.0%",
+   "Hidden when you list names and addresses": "100.0%"
+  },
+  {
+   "Kind": "Social security and tax numbers",
+   "Values": 103,
+   "Hidden automatically": "100.0%",
+   "Hidden when you list names and addresses": "100.0%"
+  },
+  {
+   "Kind": "Passwords, keys, PINs and security codes",
+   "Values": 254,
+   "Hidden automatically": "83.1%",
+   "Hidden when you list names and addresses": "83.1%"
+  },
+  {
+   "Kind": "Bank, customer, medical and other ID numbers",
+   "Values": 1093,
+   "Hidden automatically": "94.7%",
+   "Hidden when you list names and addresses": "94.7%"
+  },
+  {
+   "Kind": "Birth dates",
+   "Values": 125,
+   "Hidden automatically": "99.2%",
+   "Hidden when you list names and addresses": "99.2%"
+  },
+  {
+   "Kind": "Street addresses",
+   "Values": 169,
+   "Hidden automatically": "74.6%",
+   "Hidden when you list names and addresses": "100.0%"
+  },
+  {
+   "Kind": "People's names",
+   "Values": 1385,
+   "Hidden automatically": "36.0%",
+   "Hidden when you list names and addresses": "100.0%"
+  },
+  {
+   "Kind": "Companies and user names",
+   "Values": 667,
+   "Hidden automatically": "1.3%",
+   "Hidden when you list names and addresses": "100.0%"
+  }
+ ]
+}

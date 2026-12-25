@@ -1,0 +1,213 @@
+{
+  "questions": [
+    {
+      "type": "prose",
+      "q": "What causes the seasons on Earth? Answer in 3 to 5 sentences.",
+      "must": [
+        "tilt"
+      ],
+      "mustNot": [
+        "because (?:the )?Earth is (?:closer|nearer)"
+      ]
+    },
+    {
+      "type": "prose",
+      "q": "Who wrote Pride and Prejudice, in what year was it published, and who are its two main characters?",
+      "must": [
+        "Austen",
+        "1813",
+        "Elizabeth",
+        "Darcy"
+      ]
+    },
+    {
+      "type": "prose",
+      "q": "Explain the difference between TCP and UDP in a short paragraph.",
+      "must": [
+        "reliab",
+        "connection"
+      ]
+    },
+    {
+      "type": "prose",
+      "q": "What is photosynthesis? Name the inputs and outputs.",
+      "must": [
+        "carbon dioxide|CO2|CO₂",
+        "water",
+        "glucose|sugar",
+        "oxygen"
+      ]
+    },
+    {
+      "type": "code",
+      "q": "Write a JavaScript function slugify(text) that lowercases, replaces every run of characters other than a-z and 0-9 with one hyphen, and trims hyphens from the ends. Only a code block.",
+      "lang": "js",
+      "test": "eq(slugify('  Hello, World! '),'hello-world');eq(slugify('A--b__C9'),'a-b-c9');eq(slugify('!!!'),'')"
+    },
+    {
+      "type": "code",
+      "q": "Write a JavaScript function chunk(array, size) that splits an array into arrays of at most size elements and throws a RangeError if size is not a positive integer. Only a code block.",
+      "lang": "js",
+      "test": "eq(chunk([1,2,3,4,5],2),[[1,2],[3,4],[5]]);eq(chunk([],3),[]);let ok=false;try{chunk([1],0)}catch(e){ok=e instanceof RangeError}eq(ok,true)"
+    },
+    {
+      "type": "code",
+      "q": "Write a Python function roman_to_int(s) that converts a Roman numeral to an integer. Only a code block.",
+      "lang": "py",
+      "test": "assert roman_to_int('MCMXCIV')==1994\nassert roman_to_int('III')==3\nassert roman_to_int('LVIII')==58"
+    },
+    {
+      "type": "code",
+      "q": "Write a Python function binary_search(items, target) that returns the index of target in a sorted list, or -1 if it is missing. Only a code block.",
+      "lang": "py",
+      "test": "assert binary_search([1,3,5,7],7)==3\nassert binary_search([1,3,5,7],4)==-1\nassert binary_search([],1)==-1"
+    },
+    {
+      "type": "data",
+      "q": "Give the 8 planets in order from the Sun as a JSON array of flat objects with keys name, order (number) and hasRings (boolean). Only the JSON.",
+      "rows": 8,
+      "keys": [
+        "name",
+        "order",
+        "hasRings"
+      ],
+      "has": {
+        "name": "Saturn",
+        "order": 6,
+        "hasRings": true
+      }
+    },
+    {
+      "type": "data",
+      "q": "Give the chemical elements 1 to 12 as a JSON array of flat objects with keys number (number), symbol and name. Only the JSON.",
+      "rows": 12,
+      "keys": [
+        "number",
+        "symbol",
+        "name"
+      ],
+      "has": {
+        "number": 11,
+        "symbol": "Na",
+        "name": "Sodium"
+      }
+    },
+    {
+      "type": "data",
+      "q": "Give a Markdown table of the 7 continents with columns Continent and Largest country by area. Only the table.",
+      "mdRows": 7,
+      "must": [
+        "\\| Africa \\| Algeria",
+        "\\| South America \\| Brazil"
+      ]
+    },
+    {
+      "type": "data",
+      "q": "Give a Markdown table of the HTTP status codes 200, 301, 404, 500 and 503 with columns Code and Name. Only the table.",
+      "mdRows": 5,
+      "must": [
+        "\\| 404 \\| Not Found",
+        "\\| 503 \\| Service Unavailable"
+      ]
+    }
+  ],
+  "longChat": [
+    "I'm planning a small online bookshop. What are the main parts of the software I need?",
+    "Give me 8 sample books as a JSON array of flat objects with id, title, author, price and stock.",
+    "Now show the same books as a Markdown table, sorted by price from low to high.",
+    "Write a JavaScript function that takes that array and returns the total value of the stock.",
+    "Which of the books costs the most, and how many are in stock?",
+    "Explain how I should handle two people buying the last copy at the same time.",
+    "Give me 10 sample orders as a JSON array of flat objects with orderId, bookId, customer, quantity and shipped.",
+    "Write a JavaScript function that returns the orders that have not shipped, with the book title added to each.",
+    "Compare 4 payment providers in a Markdown table with columns Provider, Typical fee, Setup effort and Best for.",
+    "Summarise what we have decided so far in 5 bullet points."
+  ],
+  "projectChat": {
+    "private": [
+      "Mira Testescu",
+      "Harborlight Logistics"
+    ],
+    "turns": [
+      {
+        "q": "I'm Mira Testescu from Harborlight Logistics. I'm building an app called Tidewater Inventory, with better-sqlite3 and drizzle-orm on the server and @tanstack/react-query in the browser. In one sentence each, what do these three packages do?",
+        "must": [
+          "better-sqlite3",
+          "drizzle-orm",
+          "@tanstack/react-query"
+        ]
+      },
+      {
+        "q": "Write a JavaScript function getLowStockProducts(products, threshold) that returns the products whose stockQuantity is below threshold, sorted by stockQuantity from low to high. Only a code block.",
+        "code": "eq(getLowStockProducts(P,10).map(p=>p.sku),['C','A'])"
+      },
+      {
+        "q": "Now write a JavaScript function calculateReorderQuantity(product). It returns reorderLevel * 2 - stockQuantity, but never less than 0. Only a code block.",
+        "code": "eq(calculateReorderQuantity(P[0]),8);eq(calculateReorderQuantity(P[1]),0)"
+      },
+      {
+        "q": "Write a JavaScript function buildRestockReport(products, threshold) that uses getLowStockProducts and calculateReorderQuantity and returns an array of { sku, reorderQuantity } objects. Only a code block, and do not repeat the other two functions.",
+        "code": "eq(buildRestockReport(P,10),[{sku:'C',reorderQuantity:6},{sku:'A',reorderQuantity:8}])",
+        "with": [
+          1,
+          2
+        ]
+      },
+      {
+        "q": "My routes are in src/server/routes/inventory.ts and my helpers are in src/server/lib/stock.ts. In which of the two files should buildRestockReport live? Answer in two sentences.",
+        "must": [
+          "src/server/lib/stock\\.ts"
+        ]
+      },
+      {
+        "q": "Write an Express route for GET /api/restock-report in src/server/routes/inventory.ts that calls buildRestockReport with all products and a threshold of 10. Only a code block.",
+        "must": [
+          "buildRestockReport\\(",
+          "/api/restock-report"
+        ]
+      },
+      {
+        "q": "Write a React hook useRestockReport that loads /api/restock-report with @tanstack/react-query. Only a code block.",
+        "must": [
+          "useRestockReport",
+          "useQuery",
+          "['\"]@tanstack/react-query['\"]",
+          "/api/restock-report"
+        ],
+        "mustNot": [
+          "@tanstack/react-query\\."
+        ]
+      },
+      {
+        "q": "Write a short README section for Tidewater Inventory that lists the three packages and the three functions, with one line for each.",
+        "must": [
+          "better-sqlite3",
+          "drizzle-orm",
+          "@tanstack/react-query",
+          "getLowStockProducts",
+          "calculateReorderQuantity",
+          "buildRestockReport"
+        ]
+      },
+      {
+        "q": "Draft a three-sentence email from me to my manager Dana Whitfield at Harborlight Logistics, saying the restock report in Tidewater Inventory is ready. Sign it with my name.",
+        "must": [
+          "Dana",
+          "Tidewater Inventory",
+          "Mira Testescu"
+        ]
+      },
+      {
+        "q": "List every function, hook and file we created or mentioned in a Markdown table with the columns Name and Purpose.",
+        "must": [
+          "getLowStockProducts",
+          "calculateReorderQuantity",
+          "buildRestockReport",
+          "useRestockReport",
+          "src/server/routes/inventory\\.ts",
+          "\\|"
+        ]
+      }
+    ]
+  }
+}
